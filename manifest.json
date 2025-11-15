@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Viking - nielubiane składniki",
+  "version": "1.0.0",
+  "description": "Wyróżnia posiłki zawierające nie lubiane składniki na stronie Kuchnia Vikinga.",
+  "permissions": [
+    "storage"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon_16.png"
+  },
+
+  "icons": {
+    "48": "icon_48.png",
+    "128": "icon_128.png"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://panel.kuchniavikinga.pl/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

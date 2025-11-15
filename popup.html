@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet">
+
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="popup.css">
+
+    <title>Nielubiane składniki</title>
+</head>
+<body>
+    <div class="popup">
+        <div class="popup-title">Nielubiane składniki w posiłkach</div>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="addTab">Dodaj</button>
+            <button class="tab-button" data-tab="listTab">Lista</button>
+        </div>
+
+        <div id="addTab" class="tab-content active">
+            <h3>Dodaj nielubiany składnik</h3>
+
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="ingredientInput" 
+                    placeholder="np. brokuł"
+                >
+                <button 
+                    id="priorityToggle" 
+                    title="Wyszukiwanie dosłowne (tylko całe słowo)">
+                    <span class="material-icons-outlined" style="font-size: 20px; vertical-align: middle;">
+                        priority_high
+                    </span>
+                </button>
+            </div>
+
+            <button id="addButton">Dodaj</button>
+        </div>
+
+        <div id="listTab" class="tab-content">
+            <h3>Zapisane składniki</h3>
+            <ul id="ingredientsList"></ul>
+        </div>
+
+        <div id="statusMessage"></div>
+
+        <div class="popup-info">
+            <span class="info-icon material-icons-outlined">info</span>
+            Domyślnie (np. "ryż") zaznaczy całe słowo (np. "ryżowy").<br>
+            Użyj 
+            <span class="material-icons-outlined icon-inline">priority_high</span>
+            do wyszukiwania dosłownego (zaznaczy tylko "ryż").
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
